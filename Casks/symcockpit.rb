@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "symcockpit" do
-  version "0.14.0"
-  sha256 "1fe4b0f5b2a9d2ea374c850fe4cdfe6afd21a7b1b3bf7e6ce3c014de2846f311"
+  version "0.15.0"
+  sha256 "45b257b81a8bd0c5db689ece5dcc66056a026ea1ba8bafa0acf0e8ce25fe9568"
 
   url "https://github.com/danieljustus/symaira-cockpit/releases/download/v#{version}/Symaira-Cockpit-#{version}-macos.dmg"
   name "Symaira Cockpit"

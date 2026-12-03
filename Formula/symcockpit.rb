@@ -4,8 +4,8 @@
 class Symcockpit < Formula
   desc "This machine: thermals, power, display and system tuning"
   homepage "https://github.com/danieljustus/symaira-cockpit"
-  url "https://github.com/danieljustus/symaira-cockpit/releases/download/v0.14.0/symcockpit_0.14.0_darwin_arm64.tar.gz"
-  sha256 "5a0347b3260159058a14eb504680ba2a3b8f60ab6b924394c637dbb2dfe2dd31"
+  url "https://github.com/danieljustus/symaira-cockpit/releases/download/v0.15.0/symcockpit_0.15.0_darwin_arm64.tar.gz"
+  sha256 "918f3ddafce04751762ddbb27aacd8652bae43a0822b2c9cbc389e353d15bd11"
   license "Apache-2.0"
 
   # The command line only. The menu bar app and its Finder and Quick Look
