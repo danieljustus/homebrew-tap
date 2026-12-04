@@ -29,10 +29,12 @@ homebrew-tap/
 └── Casks/                     # macOS applications and legacy stubs
     ├── symbrain.rb
     ├── symcockpit.rb
-    └── symdesk-app.rb
+    ├── symdesk-app.rb
+    ├── symeraseme-app.rb
+    └── symsoundworks.rb
 ```
 
-Maintained entries are the current product surfaces: `symbrain`, `symbrowse`, `symcockpit`, `symdesk`, `symeraseme`, `symfritz` and `symvault` formulae, plus the `symbrain`, `symcockpit` and `symdesk-app` casks. Legacy formulae and casks remain as disabled stubs so existing users get an explicit migration path.
+Maintained entries are the current product surfaces: `symbrain`, `symbrowse`, `symcockpit`, `symdesk`, `symeraseme`, `symfritz` and `symvault` formulae, plus the `symbrain`, `symcockpit`, `symdesk-app`, `symeraseme-app` and `symsoundworks` casks. Legacy formulae and casks remain as disabled stubs so existing users get an explicit migration path.
 
 ## WHERE TO LOOK
 

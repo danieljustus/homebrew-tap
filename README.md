@@ -34,6 +34,8 @@ brew tap danieljustus/tap
 | `symbrain` | Symaira Brain | `brew install --cask symbrain` |
 | `symcockpit` | Symaira Cockpit | `brew install --cask symcockpit` |
 | `symdesk-app` | Symaira Desktop (`SymDesk.app`) | `brew install --cask symdesk-app` |
+| `symeraseme-app` | Symaira EraseMe (app only; the CLI stays with the `symeraseme` formula) | `brew install --cask symeraseme-app` |
+| `symsoundworks` | Symaira Soundworks (links the bundled `symsound` CLI) | `brew install --cask symsoundworks` |
 
 The CLI formula and macOS app cask use separate tokens when both install the same product. For example, `symdesk` is the CLI formula and `symdesk-app` is the cask. The app's bundle is still named `SymDesk.app`; its user-facing display name is Symaira Desktop.
 
@@ -104,6 +106,7 @@ Use `brew uninstall --zap --cask <name>` only when you also want Homebrew's docu
 - [Symaira Desktop](https://github.com/danieljustus/symaira-desktop)
 - [Symaira EraseMe](https://github.com/danieljustus/symaira-eraseme)
 - [Symaira Fritz](https://github.com/danieljustus/symaira-fritz)
+- [Symaira Soundworks](https://github.com/danieljustus/symaira-soundworks)
 - [Symaira Vault](https://github.com/danieljustus/symaira-vault)
 
 ## Contributing
