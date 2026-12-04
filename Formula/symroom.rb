@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Disabled compatibility formula for the CLI now shipped by symdesk.
+# Disabled compatibility formula for the CLI now shipped by symaira.
 class Symroom < Formula
   desc "Shared, verifiable work record for projects"
   homepage "https://github.com/danieljustus/symaira-room"
@@ -17,7 +17,7 @@ class Symroom < Formula
     end
   end
 
-  conflicts_with "danieljustus/tap/symdesk", because: "symdesk includes the symroom binary"
+  conflicts_with "danieljustus/tap/symaira", because: "symaira includes the symroom binary"
 
   def install
     bin.install "symroom"
