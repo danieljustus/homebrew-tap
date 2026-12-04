@@ -41,7 +41,10 @@ jobs:
           set -euo pipefail
           tap_root="$(brew --taps)/danieljustus/homebrew-tap"
           mkdir -p "${tap_root}"
-          cp -R Formula Casks README.md AGENTS.md formula_renames.json "${tap_root}/"
+          cp -R Formula Casks README.md AGENTS.md "${tap_root}/"
+          for f in formula_renames.json cask_renames.json tap_migrations.json; do
+            if [ -f "$f" ]; then cp "$f" "${tap_root}/"; fi
+          done
           # Homebrew refuses to load formulae from untrusted non-official taps.
           brew trust --tap danieljustus/tap
           brew audit --tap danieljustus/tap --strict

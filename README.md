@@ -20,9 +20,8 @@ brew tap danieljustus/tap
 
 | Formula | Purpose | Install |
 |---|---|---|
-| `symbrain` | Agent context, memory, skills and policy gateway | `brew install symbrain` |
-| `symcockpit` | Mac hardware/system tuning; v0.7.0 and later are tune-only — `operate` and `scope` moved to optional Symaira Brain modules | `brew install symcockpit` |
-| `symdesk` | Local-first Markdown vault workspace, CLI and MCP server | `brew install symdesk` |
+| `symaira` | Unified local-first workspace: CLI, MCP server and agent context (`symaira agents`) | `brew install symaira` |
+| `symcockpit` | Mac hardware/system tuning; v0.7.0 and later are tune-only — `operate` and `scope` moved to optional Symaira modules | `brew install symcockpit` |
 | `symeraseme` | Automated data-broker removal CLI | `brew install symeraseme` |
 | `symfritz` | CLI for administering and analysing an AVM FRITZ!Box | `brew install symfritz` |
 | `symvault` | Age-encrypted password manager CLI | `brew install symvault` |
@@ -31,13 +30,12 @@ brew tap danieljustus/tap
 
 | Cask | App | Install |
 |---|---|---|
-| `symbrain` | Symaira Brain | `brew install --cask symbrain` |
+| `symaira-app` | Symaira (`Symaira.app`) | `brew install --cask symaira-app` |
 | `symcockpit` | Symaira Cockpit | `brew install --cask symcockpit` |
-| `symdesk-app` | Symaira Desktop (`SymDesk.app`) | `brew install --cask symdesk-app` |
 | `symeraseme-app` | Symaira EraseMe (app only; the CLI stays with the `symeraseme` formula) | `brew install --cask symeraseme-app` |
 | `symsoundworks` | Symaira Soundworks (links the bundled `symsound` CLI) | `brew install --cask symsoundworks` |
 
-The CLI formula and macOS app cask use separate tokens when both install the same product. For example, `symdesk` is the CLI formula and `symdesk-app` is the cask. The app's bundle is still named `SymDesk.app`; its user-facing display name is Symaira Desktop.
+The CLI formula and macOS app cask use separate tokens for the same product: `symaira` is the CLI formula and `symaira-app` is the cask. The renamed app bundle is `Symaira.app`. `formula_renames.json` and `cask_renames.json` map `symdesk`/`symdesk-app` to the new tokens. `Formula/symaira.rb` and `Casks/symaira-app.rb` are written by the Symaira release workflow from the published v0.17.0 assets; this change (rename maps, stubs, README) is merged only after both files are on `main`.
 
 ## Deprecated compatibility entries
 
@@ -47,16 +45,17 @@ Deprecated entries remain in the tap so existing Homebrew installations have a r
 |---|---|
 | `symfetch` | `symbrowse` historical artifact (no longer retrievable, #33); Browse source now belongs to Brain |
 | `symbrowse` | Deprecated: source moved to the optional Browse module in `symbrain`; the historical v0.8.0 artifact and its upstream repository no longer resolve (#33) |
-| `symguard`, `symmemory`, `symskills` and cask `symskills` | `symbrain` |
-| `symingest`, `symmeet`, `symprint`, `symroom`, `symseek` and casks `symingest`, `symmeet-agent` | `symdesk` where the capability is included; review capability-specific migration notes before uninstalling |
+| `symguard`, `symmemory`, `symskills` and cask `symskills` | Historical Brain replacements; Brain itself is now `symaira` / `symaira-app` |
+| formula `symbrain` and cask `symbrain` | Disabled compatibility stubs pointing at `symaira` / `symaira-app`; no rename mapping because the old app bundle is not in the new DMG |
+| `symingest`, `symmeet`, `symprint`, `symroom`, `symseek` and casks `symingest`, `symmeet-agent` | `symaira` where the capability is included; review capability-specific migration notes before uninstalling |
 | `symscope`, and casks `symoperate`, `symtune` | Disabled legacy entries. Scope and Operate now live as optional Brain modules; Tune is Cockpit-owned. No Brain-side tap artifact exists yet. |
 | cask `symhub` | Discontinued; Symaira Desktop is the human-facing shell |
 
-The standalone `symroom` formula is disabled because `symdesk` ships the `symroom` binary since v0.10.0. If an old `symroom` installation blocks an upgrade:
+The standalone `symroom` formula is disabled because `symaira` ships the `symroom` binary since v0.10.0. If an old `symroom` installation blocks an upgrade:
 
 ```bash
 brew uninstall symroom
-brew reinstall symdesk
+brew reinstall symaira
 ```
 
 Do not delete meeting, vault or other user data as part of this migration.
@@ -67,10 +66,10 @@ Do not delete meeting, vault or other user data as part of this migration.
 brew install symvault
 symvault --help
 
-brew install symdesk
-symdesk version
+brew install symaira
+symaira version
 
-brew install --cask symdesk-app
+brew install --cask symaira-app
 ```
 
 ## Upgrade and uninstall
@@ -84,7 +83,7 @@ Remove a CLI formula or app cask explicitly when it is no longer needed:
 
 ```bash
 brew uninstall symvault
-brew uninstall --cask symdesk-app
+brew uninstall --cask symaira-app
 ```
 
 Use `brew uninstall --zap --cask <name>` only when you also want Homebrew's documented application preferences and caches removed. Review the cask's `zap` paths before using it.
