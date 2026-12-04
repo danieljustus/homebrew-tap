@@ -8,9 +8,8 @@ cask "symbrain" do
   homepage "https://github.com/danieljustus/symaira-brain"
 
   livecheck do
-    url "https://github.com/danieljustus/symaira-brain/releases/latest"
-    strategy :header_match
-    regex(/Symaira-Brain-(\d+(?:\.\d+)*)-macos\.dmg/i)
+    url :url
+    strategy :github_latest
   end
 
   depends_on macos: :sonoma

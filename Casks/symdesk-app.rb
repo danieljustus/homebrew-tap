@@ -8,9 +8,8 @@ cask "symdesk-app" do
   homepage "https://github.com/danieljustus/symaira-desktop"
 
   livecheck do
-    url "https://github.com/danieljustus/symaira-desktop/releases/latest"
-    strategy :header_match
-    regex(/Symaira-Desktop-(\d+(?:\.\d+)*)-macos\.dmg/i)
+    url :url
+    strategy :github_latest
   end
 
   depends_on macos: :sonoma

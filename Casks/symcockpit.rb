@@ -10,9 +10,8 @@ cask "symcockpit" do
   homepage "https://github.com/danieljustus/symaira-cockpit"
 
   livecheck do
-    url "https://github.com/danieljustus/symaira-cockpit/releases/latest"
-    strategy :header_match
-    regex(/Symaira-Cockpit-(\d+(?:\.\d+)*)-macos\.dmg/i)
+    url :url
+    strategy :github_latest
   end
 
   # The cask is the app and the command line: it links the `symcockpit` that
