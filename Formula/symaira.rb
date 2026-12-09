@@ -9,8 +9,8 @@ class Symaira < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.17.0/symaira_0.17.0_darwin_arm64.tar.gz"
-      sha256 "073feaa0f88deb8dcbff5bf494ac3af1faa48856d609958504f2f5a5a4e32918"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.18.0/symaira_0.18.0_darwin_arm64.tar.gz"
+      sha256 "a0ed3e49056085bc5840667420161ee08d0482a9d17514a93b8058645c1cf404"
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
@@ -22,8 +22,8 @@ class Symaira < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.17.0/symaira_0.17.0_linux_amd64.tar.gz"
-      sha256 "f52cd949a764a91b768a8bd19e6b88aa874c1a6c2c34327274c12d8204cbf250"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.18.0/symaira_0.18.0_linux_amd64.tar.gz"
+      sha256 "e16d230dcce1a47f3067c5065862263b7df99b8fb83bcc1af89af9320e7757e8"
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
@@ -32,8 +32,8 @@ class Symaira < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.17.0/symaira_0.17.0_linux_arm64.tar.gz"
-      sha256 "348b7742d2d1a08bbc167200347d91acfe6f7ac8374ce1a4a1ca3ae39d00e663"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.18.0/symaira_0.18.0_linux_arm64.tar.gz"
+      sha256 "552c23afaf5e170b317d6f078fbed322e60661b11d34d2448cc7900415a16d90"
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
@@ -46,6 +46,15 @@ class Symaira < Formula
   conflicts_with "danieljustus/tap/symroom", because: "both install the symroom binary"
   link_overwrite "bin/symbrain"
   link_overwrite "bin/symdesk"
+
+  def caveats
+    <<~EOS
+      Upgrading from symdesk or symbrain 0.16.x or earlier? Run once, before
+      starting MCP clients, to copy the existing state into the symaira layout:
+        symaira migrate-layout
+      A large data directory takes minutes, longer than MCP clients wait.
+    EOS
+  end
 
   test do
     assert_equal "symaira #{version}", shell_output("#{bin}/symaira version").lines.first.strip
