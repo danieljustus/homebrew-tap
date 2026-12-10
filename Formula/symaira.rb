@@ -9,8 +9,8 @@ class Symaira < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.18.0/symaira_0.18.0_darwin_arm64.tar.gz"
-      sha256 "a0ed3e49056085bc5840667420161ee08d0482a9d17514a93b8058645c1cf404"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.19.0/symaira_0.19.0_darwin_arm64.tar.gz"
+      sha256 "b11f66088d3441c4ef5c94e90920c01dc15d5b4925d682c25ad7c8b0be86c5c7"
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
@@ -22,8 +22,8 @@ class Symaira < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.18.0/symaira_0.18.0_linux_amd64.tar.gz"
-      sha256 "e16d230dcce1a47f3067c5065862263b7df99b8fb83bcc1af89af9320e7757e8"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.19.0/symaira_0.19.0_linux_amd64.tar.gz"
+      sha256 "b670b95b8815c5eb907a6ea741573c1e002396010dc89ccf0fc24fa0a0927759"
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
@@ -32,8 +32,8 @@ class Symaira < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.18.0/symaira_0.18.0_linux_arm64.tar.gz"
-      sha256 "552c23afaf5e170b317d6f078fbed322e60661b11d34d2448cc7900415a16d90"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.19.0/symaira_0.19.0_linux_arm64.tar.gz"
+      sha256 "e64fd5463ec5f567ded91fb367470c26cf186a77e4edb69c74e4c30b14d8d171"
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
