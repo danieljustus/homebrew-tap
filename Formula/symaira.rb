@@ -9,41 +9,63 @@ class Symaira < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.19.0/symaira_0.19.0_darwin_arm64.tar.gz"
-      sha256 "b11f66088d3441c4ef5c94e90920c01dc15d5b4925d682c25ad7c8b0be86c5c7"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symaira_0.20.0_darwin_arm64.tar.gz"
+      sha256 "cbf08943517537189170130bd053b51065a07eff861021702e06456f984b355b"
+
+      resource "workers" do
+        url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symbrain_0.20.0_darwin_arm64.tar.gz"
+        sha256 "60777b42cfc643727cad657fe3e86787a443aa5556d3b3975e235a9970cb1241"
+      end
+
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
         bin.install_symlink "symaira" => "symbrain"
         bin.install_symlink "symaira" => "symroom"
+        resource("workers").stage { bin.install "symbrowse", "symoperate", "symscope" }
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.19.0/symaira_0.19.0_linux_amd64.tar.gz"
-      sha256 "b670b95b8815c5eb907a6ea741573c1e002396010dc89ccf0fc24fa0a0927759"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symaira_0.20.0_linux_amd64.tar.gz"
+      sha256 "61f21a906e21a7df2318b7ac5d1a5dd2f261d6234b9ebdb3f92fcef368c6daee"
+
+      resource "workers" do
+        url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symbrain_0.20.0_linux_amd64.tar.gz"
+        sha256 "2d2b0e7b2556e6c997e5bbf724e51cd8298e6ef60818721870f3803698fd4a09"
+      end
+
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
         bin.install_symlink "symaira" => "symbrain"
         bin.install_symlink "symaira" => "symroom"
+        resource("workers").stage { bin.install "symbrowse" }
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.19.0/symaira_0.19.0_linux_arm64.tar.gz"
-      sha256 "e64fd5463ec5f567ded91fb367470c26cf186a77e4edb69c74e4c30b14d8d171"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symaira_0.20.0_linux_arm64.tar.gz"
+      sha256 "cd84901fd576942125968f2e681ce943ad37ef15ac94d0935254d12e1906498a"
+
+      resource "workers" do
+        url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symbrain_0.20.0_linux_arm64.tar.gz"
+        sha256 "1d90dc3ab50a2e8cef4406ecad8fa5265a395c1993e40c0c92e96ff3f5872ac1"
+      end
+
       define_method(:install) do
         bin.install "symaira"
         bin.install_symlink "symaira" => "symdesk"
         bin.install_symlink "symaira" => "symbrain"
         bin.install_symlink "symaira" => "symroom"
+        resource("workers").stage { bin.install "symbrowse" }
       end
     end
   end
 
   conflicts_with "danieljustus/tap/symroom", because: "both install the symroom binary"
+  conflicts_with "danieljustus/tap/symbrowse", because: "both install the symbrowse binary"
   link_overwrite "bin/symbrain"
   link_overwrite "bin/symdesk"
 
@@ -61,5 +83,10 @@ class Symaira < Formula
     assert_equal "symdesk #{version}", shell_output("#{bin}/symdesk version").lines.first.strip
     assert_equal "symbrain #{version}", shell_output("#{bin}/symbrain version").lines.first.strip
     assert_equal "symroom #{version}", shell_output("#{bin}/symroom version").lines.first.strip
+    assert_match version.to_s, shell_output("#{bin}/symbrowse version")
+    if OS.mac?
+      system bin/"symoperate", "version"
+      system bin/"symscope", "version"
+    end
   end
 end
