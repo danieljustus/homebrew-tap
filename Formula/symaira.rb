@@ -9,12 +9,12 @@ class Symaira < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symaira_0.20.0_darwin_arm64.tar.gz"
-      sha256 "cbf08943517537189170130bd053b51065a07eff861021702e06456f984b355b"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.21.0/symaira_0.21.0_darwin_arm64.tar.gz"
+      sha256 "33454244aced5acabd8b5a695ca328fe45509315b0989326a7d362de4621ec0a"
 
       resource "workers" do
-        url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symbrain_0.20.0_darwin_arm64.tar.gz"
-        sha256 "60777b42cfc643727cad657fe3e86787a443aa5556d3b3975e235a9970cb1241"
+        url "https://github.com/danieljustus/symaira/releases/download/v0.21.0/symbrain_0.21.0_darwin_arm64.tar.gz"
+        sha256 "63c35d399b4162322ae714a18fda4bcf6de787d9e24d03169c5297a11006b78c"
       end
 
       define_method(:install) do
@@ -29,12 +29,12 @@ class Symaira < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symaira_0.20.0_linux_amd64.tar.gz"
-      sha256 "61f21a906e21a7df2318b7ac5d1a5dd2f261d6234b9ebdb3f92fcef368c6daee"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.21.0/symaira_0.21.0_linux_amd64.tar.gz"
+      sha256 "c3bb433971c4ccdfabb6d81e562d73980419c49bff6d98555a2813ab9dd45253"
 
       resource "workers" do
-        url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symbrain_0.20.0_linux_amd64.tar.gz"
-        sha256 "2d2b0e7b2556e6c997e5bbf724e51cd8298e6ef60818721870f3803698fd4a09"
+        url "https://github.com/danieljustus/symaira/releases/download/v0.21.0/symbrain_0.21.0_linux_amd64.tar.gz"
+        sha256 "38a35004bba5538ad5b2a29def670ea8f79c732c4a9f887a65b81534291f80f6"
       end
 
       define_method(:install) do
@@ -46,12 +46,12 @@ class Symaira < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symaira_0.20.0_linux_arm64.tar.gz"
-      sha256 "cd84901fd576942125968f2e681ce943ad37ef15ac94d0935254d12e1906498a"
+      url "https://github.com/danieljustus/symaira/releases/download/v0.21.0/symaira_0.21.0_linux_arm64.tar.gz"
+      sha256 "14b390278663efa50d35b2721cb20969923fc0aff1eabe8859c8ca6fc4b3d59b"
 
       resource "workers" do
-        url "https://github.com/danieljustus/symaira/releases/download/v0.20.0/symbrain_0.20.0_linux_arm64.tar.gz"
-        sha256 "1d90dc3ab50a2e8cef4406ecad8fa5265a395c1993e40c0c92e96ff3f5872ac1"
+        url "https://github.com/danieljustus/symaira/releases/download/v0.21.0/symbrain_0.21.0_linux_arm64.tar.gz"
+        sha256 "0cb91b73dbef06bc511b62c92d78c2d02fb91264f61b68b5d4f22d07bf76bfae"
       end
 
       define_method(:install) do
