@@ -1,6 +1,6 @@
 cask "symaira-app" do
-  version "0.20.0"
-  sha256 "4457edcc57f78ed2541479277b08a90b1cd920a03a36a29963851c4a998f5564"
+  version "0.21.0"
+  sha256 "5351056634d631df2e9bd0d57da6d5131e70c6a4d009a53e29a7f57006d172ea"
 
   url "https://github.com/danieljustus/symaira/releases/download/v#{version}/Symaira-#{version}-macos.dmg"
   name "Symaira"
