@@ -45,6 +45,8 @@ class Symbrowse < Formula
     end
   end
 
+  conflicts_with "danieljustus/tap/symaira", because: "symaira includes the symbrowse binary"
+
   test do
     system "#{bin}/symbrowse", "version"
   end
