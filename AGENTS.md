@@ -34,7 +34,7 @@ homebrew-tap/
     └── …                      # disabled legacy stubs, including symbrain
 ```
 
-Maintained entries are the current product surfaces: the `symaira`, `symcockpit`, `symeraseme` and `symfritz` formulae, plus the `symaira-app`, `symcockpit`, `symeraseme-app`, `symsoundworks` and `symvault` casks. Legacy formulae and casks, including `symbrain` and `symbrowse`, remain as disabled stubs so existing users get an explicit migration path.
+Maintained entries are the current product surfaces: the `symaira`, `symcockpit`, `symeraseme`, `symfritz` and `symsound` formulae, plus the `symaira-app`, `symcockpit`, `symeraseme-app`, `symsoundworks` and `symvault` casks. Legacy formulae and casks, including `symbrain` and `symbrowse`, remain as disabled stubs so existing users get an explicit migration path.
 
 ## WHERE TO LOOK
 
@@ -44,7 +44,7 @@ Maintained entries are the current product surfaces: the `symaira`, `symcockpit`
 | Add or update a macOS app cask | `Casks/sym<name>.rb` | Mirror a published DMG and verify the bundle path inside it |
 | Update a formula release | formula `url` + `sha256` | Homebrew derives the formula version from the versioned URL; do not add a redundant `version` stanza |
 | Update a cask release | `version`, `url`, `sha256` | Keep the URL interpolation tied to `#{version}` |
-| Update a generated entry | `Formula/symaira.rb`, `Casks/symvault.rb` | Rendered by the upstream release (`DO NOT EDIT` header): `scripts/release/package.py` in `danieljustus/symaira`, `scripts/homebrew-cask.sh` in `danieljustus/symaira-vault`. Change the generator upstream, not the file here |
+| Update a generated entry | `Formula/symaira.rb`, `Casks/symvault.rb`, `Formula/symsound.rb`, `Casks/symsoundworks.rb` | Rendered by the upstream release (`DO NOT EDIT` header): `scripts/release/package.py` in `danieljustus/symaira`, `scripts/homebrew-cask.sh` in `danieljustus/symaira-vault`, `scripts/homebrew-tap.sh` in `danieljustus/symaira-soundworks`. Change the generator upstream, not the file here |
 | Rename or move a token | `formula_renames.json`, `cask_renames.json`, `tap_migrations.json` | See Migration notes; a formula rename cannot target a cask |
 | Tap installation instructions | `README.md` | `brew tap danieljustus/tap` |
 

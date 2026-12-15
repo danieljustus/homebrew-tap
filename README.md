@@ -24,6 +24,7 @@ brew tap danieljustus/tap
 | `symcockpit` | Mac hardware/system tuning; v0.7.0 and later are tune-only — `operate` and `scope` moved to optional Symaira modules | `brew install symcockpit` |
 | `symeraseme` | Automated data-broker removal CLI | `brew install symeraseme` |
 | `symfritz` | CLI for administering and analysing an AVM FRITZ!Box | `brew install symfritz` |
+| `symsound` | Local text-to-speech, voice library and audio production (`symsound` and its model worker; the app is the `symsoundworks` cask, install one of the two) | `brew install symsound` |
 
 ## Maintained macOS apps
 
@@ -32,7 +33,7 @@ brew tap danieljustus/tap
 | `symaira-app` | Symaira (`Symaira.app`) | `brew install --cask symaira-app` |
 | `symcockpit` | Symaira Cockpit | `brew install --cask symcockpit` |
 | `symeraseme-app` | Symaira EraseMe (app only; the CLI stays with the `symeraseme` formula) | `brew install --cask symeraseme-app` |
-| `symsoundworks` | Symaira Soundworks (links the bundled `symsound` CLI) | `brew install --cask symsoundworks` |
+| `symsoundworks` | Symaira Soundworks (links the bundled `symsound` CLI; the `symsound` formula is the CLI alone, install one of the two) | `brew install --cask symsoundworks` |
 | `symvault` | Symaira Vault (`Symaira Vault.app`, links the `symvault` CLI) | `brew install --cask symvault` |
 
 The CLI formula and macOS app cask use separate tokens for the same product: `symaira` is the CLI formula and `symaira-app` is the cask. The renamed app bundle is `Symaira.app`. `formula_renames.json` and `cask_renames.json` map `symdesk`/`symdesk-app` to the new tokens. `Formula/symaira.rb` and `Casks/symaira-app.rb` are written by the Symaira release workflow from the published v0.17.0 assets; this change (rename maps, stubs, README) is merged only after both files are on `main`.
