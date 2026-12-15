@@ -21,11 +21,10 @@ homebrew-tap/
 ├── tap_migrations.json        # formula moved to a cask (symvault)
 ├── Formula/                   # CLI formulae
 │   ├── symaira.rb
-│   ├── symbrowse.rb           # deprecated, still installable
 │   ├── symcockpit.rb
 │   ├── symeraseme.rb
 │   ├── symfritz.rb
-│   └── …                      # disabled legacy compatibility stubs, including symbrain
+│   └── …                      # disabled legacy compatibility stubs, including symbrain and symbrowse
 └── Casks/                     # macOS applications and legacy stubs
     ├── symaira-app.rb
     ├── symcockpit.rb
@@ -35,7 +34,7 @@ homebrew-tap/
     └── …                      # disabled legacy stubs, including symbrain
 ```
 
-Maintained entries are the current product surfaces: the `symaira`, `symcockpit`, `symeraseme` and `symfritz` formulae, plus the `symaira-app`, `symcockpit`, `symeraseme-app`, `symsoundworks` and `symvault` casks. `symbrowse` is deprecated but still installable. Legacy formulae and casks, including `symbrain`, remain as disabled stubs so existing users get an explicit migration path.
+Maintained entries are the current product surfaces: the `symaira`, `symcockpit`, `symeraseme` and `symfritz` formulae, plus the `symaira-app`, `symcockpit`, `symeraseme-app`, `symsoundworks` and `symvault` casks. Legacy formulae and casks, including `symbrain` and `symbrowse`, remain as disabled stubs so existing users get an explicit migration path.
 
 ## WHERE TO LOOK
 
@@ -57,7 +56,7 @@ Maintained entries are the current product surfaces: the `symaira`, `symcockpit`
 - **Formula versions**: formula URLs contain the release version and Homebrew derives the stable version from them. GoReleaser-generated formulae must not retain a redundant explicit `version` stanza. Run the strict tap audit after every generated update.
 - **Naming**: formula tokens match CLI binaries (`sym<tool>`). Cask `name` values use the human-facing Symaira brand. When a CLI formula and cask share a product, keep the formula token and use the `-app` cask suffix, for example `symaira` and `symaira-app`. Exception: `symvault` ships only as a cask whose token is the CLI binary name, because the signed wrapper bundle carries the CLI; there is no `symvault` formula.
 - **Bundle paths**: the cask `app` stanza must match the actual bundle path in the published DMG. A display-name change does not automatically mean the `.app` bundle directory changed.
-- **Deprecation**: an absorbed or removed upstream remains as a parseable `disable!` stub; do not delete it without a migration plan.
+- **Deprecation**: an absorbed or removed upstream remains as a parseable `disable!` stub; do not delete it without a migration plan. Name the replacement with `replacement_formula:`/`replacement_cask:` once a released artifact ships the capability.
 - **Formula metadata**: every maintained formula declares `desc` and `license` matching its upstream binary.
 - **Worktree hygiene**: coordinator and worker worktrees live under `.worktrees/`, which is ignored and must never be committed.
 
@@ -90,10 +89,10 @@ For a release update, verify the exact release asset and checksum before changin
 
 - `symdesk` was renamed to `symaira` and `symdesk-app` to `symaira-app` with Symaira v0.17.0 (`formula_renames.json`, `cask_renames.json`). The `symbrain` formula and cask are disabled with `symaira` and `symaira-app` as replacements; `symaira` keeps `symdesk` and `symbrain` as command symlinks.
 - `symvault` moved from a formula to the signed cask with v0.26.2. `tap_migrations.json` sends the deleted formula to `danieljustus/tap/symvault`. A formula rename cannot target a cask, so the old `openpass` → `symvault` formula rename was removed.
-- `symfetch` migrates to `symbrowse`.
+- `symbrowse` is disabled with `symaira` as replacement: every Symaira release installs `symbrowse` from its signed worker archive (plus `symoperate`, `symscope` and `symbrowse-webkit-helper` on macOS). `symfetch`, `symscope` and the `symoperate` cask name `symaira` as replacement too.
 - `symguard`, `symmemory` and `symskills` migrate to `symaira` (absorbed into Brain, which merged into Symaira).
 - `symingest`, `symmeet`, `symprint`, `symroom` and `symseek` migrate to `symaira` where the capability is included.
-- `symtune` migrates to `symcockpit`. `symscope` and `symoperate` moved to optional Brain modules, now under `brain/` in `danieljustus/symaira`.
+- `symtune` migrates to `symcockpit`.
 - `symhub` is discontinued; Symaira is the human-facing shell.
 - `symroom` is shipped by `symaira` (before v0.17.0 by `symdesk`, since v0.10.0). Users with the disabled standalone formula should run `brew uninstall symroom` and then `brew reinstall symaira`.
 

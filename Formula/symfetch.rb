@@ -7,7 +7,8 @@ class Symfetch < Formula
   homepage "https://github.com/danieljustus/symaira-fetch"
   license "Apache-2.0"
 
-  disable! date: "2026-08-24", because: "absorbed into symaira-browse (symbrowse)"
+  disable! date: "2026-08-24", because: "is part of Browse, which ships with Symaira",
+           replacement_formula: "symaira"
 
   on_macos do
     if Hardware::CPU.intel?

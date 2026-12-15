@@ -4,18 +4,19 @@ cask "symoperate" do
 
   url "https://github.com/danieljustus/symaira-operate/releases/download/v#{version}/symoperate.dmg"
   name "Symaira Operate"
-  desc "Native macOS desktop-automation MCP server"
+  desc "Native desktop-automation MCP server"
   homepage "https://github.com/danieljustus/symaira-operate"
 
-  depends_on macos: :sequoia
+  disable! date: "2026-08-24", because: "moved to the Operate module, which ships with Symaira",
+           replacement_formula: "symaira"
 
-  disable! date: "2026-08-24", because: "source moved to Symaira Brain as the optional operate module"
+  depends_on macos: :sequoia
 
   binary "symoperate"
 
   zap trash: [
     "~/Library/Application Support/symoperate",
-    "~/Library/Preferences/com.symaira.operate.plist",
     "~/Library/Caches/com.symaira.operate",
+    "~/Library/Preferences/com.symaira.operate.plist",
   ]
 end

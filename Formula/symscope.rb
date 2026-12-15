@@ -7,7 +7,8 @@ class Symscope < Formula
   homepage "https://github.com/danieljustus/symaira-scope"
   license "Apache-2.0"
 
-  disable! date: "2026-08-24", because: "source moved to Symaira Brain as the optional scope module"
+  disable! date: "2026-08-24", because: "moved to the Scope module, which ships with Symaira",
+           replacement_formula: "symaira"
 
   on_macos do
     if Hardware::CPU.intel?

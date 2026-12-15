@@ -1,6 +1,6 @@
 # Symaira Homebrew Tap
 
-> **Current consolidation state (2026-09-30):** Browse, Operate and Scope source ownership has moved to optional modules in Symaira Brain; the `symaira-browse` repository no longer resolves on GitHub and Cockpit is tune-only. **No Brain-built module release artifacts exist yet.** This tap therefore continues to distribute only the historical tagged artifacts: `symbrowse` is deprecated and its v0.8.0 assets are no longer retrievable, so installing it fails with HTTP 404 (tracked in #33), and the released `symcockpit` v0.7.0 no longer contains `operate`/`scope` routes — those command families answer with a migration hint pointing at Symaira Brain. Do not create formulae, casks, versions or checksums for Brain-built modules before signed release assets and migration/rollback support exist. See [PB-2026-09-09](docs/product-boundaries.md).
+> **Current consolidation state (2026-12-15):** Browse, Operate and Scope are built into Symaira. Every Symaira release publishes a signed worker archive, and the `symaira` formula installs `symbrowse` (macOS and Linux) plus `symoperate`, `symscope` and `symbrowse-webkit-helper` (macOS) from it. The standalone `symbrowse` formula and the `symscope`/`symoperate` entries are therefore disabled with `symaira` as their replacement. Cockpit is tune-only: `symcockpit` v0.7.0 and later answer `operate`/`scope` with a migration hint. See [PB-2026-09-09](docs/product-boundaries.md).
 
 ![Symaira Homebrew Tap](docs/assets/social-preview.png)
 
@@ -41,16 +41,17 @@ Since v0.26.2 `symvault` ships as the signed, notarised `Symaira Vault.app` cask
 
 ## Deprecated compatibility entries
 
-Deprecated entries remain in the tap so existing Homebrew installations have a recognizable migration path. Entries are disabled where their formula/cask says so; the deprecated `symbrowse` formula is still offered, but its upstream repository and v0.8.0 assets no longer resolve, so installation fails with HTTP 404 (tracked in #33). None are recommendations for new installations.
+Deprecated entries remain in the tap as disabled stubs so existing Homebrew installations have a recognizable migration path. None are recommendations for new installations.
 
 | Legacy entry | Replacement or decision |
 |---|---|
-| `symfetch` | `symbrowse` historical artifact (no longer retrievable, #33); Browse source now belongs to Brain |
-| `symbrowse` | Deprecated: source moved to the optional Browse module in `symbrain`; the historical v0.8.0 artifact and its upstream repository no longer resolve (#33) |
+| `symfetch` | `symaira`, which ships the `symbrowse` binary that absorbed Fetch |
+| `symbrowse` | `symaira`, which ships the `symbrowse` binary; the historical v0.8.0 artifact and its upstream repository no longer resolve |
 | `symguard`, `symmemory`, `symskills` and cask `symskills` | Historical Brain replacements; Brain itself is now `symaira` / `symaira-app` |
 | formula `symbrain` and cask `symbrain` | Disabled compatibility stubs pointing at `symaira` / `symaira-app`; no rename mapping because the old app bundle is not in the new DMG |
 | `symingest`, `symmeet`, `symprint`, `symroom`, `symseek` and casks `symingest`, `symmeet-agent` | `symaira` where the capability is included; review capability-specific migration notes before uninstalling |
-| `symscope`, and casks `symoperate`, `symtune` | Disabled legacy entries. Scope and Operate now live as optional Brain modules; Tune is Cockpit-owned. No Brain-side tap artifact exists yet. |
+| `symscope` and cask `symoperate` | `symaira`, which ships the `symscope` and `symoperate` binaries on macOS |
+| cask `symtune` | Tune is Cockpit-owned: `symcockpit` |
 | cask `symhub` | Discontinued; Symaira Desktop is the human-facing shell |
 
 The standalone `symroom` formula is disabled because `symaira` ships the `symroom` binary since v0.10.0. If an old `symroom` installation blocks an upgrade:
@@ -101,8 +102,7 @@ Use `brew uninstall --zap --cask <name>` only when you also want Homebrew's docu
 ## Ecosystem
 
 - [Symaira](https://symaira.com)
-- [Symaira Brain](https://github.com/danieljustus/symaira-brain)
-- Symaira Browse (repository removed; source now in Brain)
+- Symaira Brain and Symaira Browse (merged into [Symaira](https://github.com/danieljustus/symaira))
 - [Symaira Cockpit](https://github.com/danieljustus/symaira-cockpit)
 - [Symaira Desktop](https://github.com/danieljustus/symaira-desktop)
 - [Symaira EraseMe](https://github.com/danieljustus/symaira-eraseme)
