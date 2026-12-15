@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
+# Written by scripts/homebrew-tap.sh in danieljustus/symaira-soundworks. DO NOT EDIT.
 cask "symsoundworks" do
-  version "0.3.0"
-  sha256 "d16c0f1c628adef86aa6c4f8a5a6f7c4f8f0dd14c6002b7d00d46671c0fd59ef"
+  version "0.5.0"
+  sha256 "c080353f4c923829ae7bdac3556525f7ec7f24e12e2b200931cc1d4feb14d72e"
 
   url "https://github.com/danieljustus/symaira-soundworks/releases/download/v#{version}/Symaira-Soundworks-#{version}.dmg"
   name "Symaira Soundworks"
@@ -14,8 +15,9 @@ cask "symsoundworks" do
     strategy :github_latest
   end
 
-  # The app bundles the `symsound` command line; no formula ships it, so the
-  # cask links it. Apple Silicon only.
+  # The cask is the app and the command line: it links the `symsound` inside the app bundle,
+  # which finds its worker next to itself. The formula `symsound` installs the command line
+  # alone; installing both fails at the link step. Apple Silicon only.
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
