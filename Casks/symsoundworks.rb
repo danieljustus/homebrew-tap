@@ -2,8 +2,8 @@
 
 # Written by scripts/homebrew-tap.sh in danieljustus/symaira-soundworks. DO NOT EDIT.
 cask "symsoundworks" do
-  version "0.5.0"
-  sha256 "c080353f4c923829ae7bdac3556525f7ec7f24e12e2b200931cc1d4feb14d72e"
+  version "0.6.0"
+  sha256 "6913dc841821754df06bf349f13645e4d1abbcf9574626d2d442e4ae484ffd3b"
 
   url "https://github.com/danieljustus/symaira-soundworks/releases/download/v#{version}/Symaira-Soundworks-#{version}.dmg"
   name "Symaira Soundworks"

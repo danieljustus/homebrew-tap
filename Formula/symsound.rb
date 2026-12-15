@@ -5,8 +5,8 @@
 class Symsound < Formula
   desc "Local text-to-speech, voice library and audio production"
   homepage "https://github.com/danieljustus/symaira-soundworks"
-  url "https://github.com/danieljustus/symaira-soundworks/releases/download/v0.5.0/symsound-0.5.0-macos-arm64.tar.gz"
-  sha256 "2700b315ed9c89cdcad5eb7bab083c013bc1b354c96f80279816959d7b7f1fd5"
+  url "https://github.com/danieljustus/symaira-soundworks/releases/download/v0.6.0/symsound-0.6.0-macos-arm64.tar.gz"
+  sha256 "8be8d423d1ad1f517ae85f397eb2d5b7d84c2c2515bfd38a1c1b89c15eff936d"
   license "Apache-2.0"
 
   # The command line and its model worker. The app comes with the cask, which links this same
