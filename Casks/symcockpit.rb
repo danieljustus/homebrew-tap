@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "symcockpit" do
-  version "0.15.0"
-  sha256 "45b257b81a8bd0c5db689ece5dcc66056a026ea1ba8bafa0acf0e8ce25fe9568"
+  version "0.16.0"
+  sha256 "54f9b61118ac0ef71c3615d0b8e32c2c79f7a525f346015814b2a33cb224c5aa"
 
   url "https://github.com/danieljustus/symaira-cockpit/releases/download/v#{version}/Symaira-Cockpit-#{version}-macos.dmg"
   name "Symaira Cockpit"
@@ -10,8 +10,9 @@ cask "symcockpit" do
   homepage "https://github.com/danieljustus/symaira-cockpit"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://github.com/danieljustus/symaira-cockpit/releases/latest"
+    strategy :header_match
+    regex(/Symaira-Cockpit-(\d+(?:\.\d+)*)-macos\.dmg/i)
   end
 
   # The cask is the app and the command line: it links the `symcockpit` that
