@@ -9,18 +9,18 @@ class Symeraseme < Formula
   on_macos do
     depends_on arch: :arm64
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira-eraseme/releases/download/v0.25.0/symeraseme_0.25.0_darwin_arm64.tar.gz"
-      sha256 "37198b5725d62b2cd66c9ce38ac50ddf15eda25ff92a5ae434678c8fa8f0e4d5"
+      url "https://github.com/danieljustus/symaira-eraseme/releases/download/v0.25.1/symeraseme_0.25.1_darwin_arm64.tar.gz"
+      sha256 "d8826366369cd718ef35b39786e72a1e468af67e938e4de99ed44013754c888d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira-eraseme/releases/download/v0.25.0/symeraseme_0.25.0_linux_arm64.tar.gz"
-      sha256 "15f5e5eaa177d6450e37fb184c79faf3b15bcdc1ffc075c08209418deb219a88"
+      url "https://github.com/danieljustus/symaira-eraseme/releases/download/v0.25.1/symeraseme_0.25.1_linux_arm64.tar.gz"
+      sha256 "a89286daf5aff3609cf9023e9adbe704b71144ad39cf472359228272b3a7ce1c"
     else
-      url "https://github.com/danieljustus/symaira-eraseme/releases/download/v0.25.0/symeraseme_0.25.0_linux_amd64.tar.gz"
-      sha256 "cc4d88cdda4e34da4c0b999cd72db509d86faa241886540b90285bed46198ccd"
+      url "https://github.com/danieljustus/symaira-eraseme/releases/download/v0.25.1/symeraseme_0.25.1_linux_amd64.tar.gz"
+      sha256 "afa85ee26240afa30e0393eebaa99cff85252ecbc7626b464fa97f748e73a87b"
     end
   end
 
