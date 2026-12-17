@@ -103,7 +103,7 @@ Use `brew uninstall --zap --cask <name>` only when you also want Homebrew's docu
 ## Ecosystem
 
 - [Symaira](https://symaira.com)
-- Symaira Brain and Symaira Browse (merged into [Symaira](https://github.com/danieljustus/symaira))
+- Symaira Brain and Symaira Browse (merged into [Symaira](https://github.com/danieljustus/symaira-legacy))
 - [Symaira Cockpit](https://github.com/danieljustus/symaira-cockpit)
 - [Symaira Desktop](https://github.com/danieljustus/symaira-desktop)
 - [Symaira EraseMe](https://github.com/danieljustus/symaira-eraseme)
