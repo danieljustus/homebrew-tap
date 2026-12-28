@@ -9,8 +9,8 @@ class Symfritz < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/danieljustus/symaira-fritz/releases/download/v0.13.0/symaira-fritz_0.13.0_darwin_arm64.tar.gz"
-      sha256 "c10b4c737438363bab5b34d815fa30871b17d456725bad81010fab0f81880caa"
+      url "https://github.com/danieljustus/symaira-fritz/releases/download/v0.14.0/symaira-fritz_0.14.0_darwin_arm64.tar.gz"
+      sha256 "0ddb4e08163133929496f4152a2dbdc4ba077358134f1002327fc1ca5ddd8a0e"
 
       define_method(:install) do
         bin.install "symfritz"
@@ -20,16 +20,16 @@ class Symfritz < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira-fritz/releases/download/v0.13.0/symaira-fritz_0.13.0_linux_amd64.tar.gz"
-      sha256 "eeaf56ae4c95ab92892b5092265fa5285cc9c537f4db6fb6d1870a8ffc2cc05a"
+      url "https://github.com/danieljustus/symaira-fritz/releases/download/v0.14.0/symaira-fritz_0.14.0_linux_amd64.tar.gz"
+      sha256 "ac38dce3ba8bed69e1d83c9baaf17ac297571c00aad33042a0c1b86febef33a0"
 
       define_method(:install) do
         bin.install "symfritz"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danieljustus/symaira-fritz/releases/download/v0.13.0/symaira-fritz_0.13.0_linux_arm64.tar.gz"
-      sha256 "f336c5ce62c575d906fd9f9939b51b5cee52c755dc5a94984108a262a10862fb"
+      url "https://github.com/danieljustus/symaira-fritz/releases/download/v0.14.0/symaira-fritz_0.14.0_linux_arm64.tar.gz"
+      sha256 "f8b6f858bf8aa13f34687648446142ca304e4bfd48718d8bbead725637b356e5"
 
       define_method(:install) do
         bin.install "symfritz"
