@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "symeraseme-app" do
-  version "0.28.0"
-  sha256 "4d9d14ab5872dcbffa6e16d3016224e7205ce12d32c67726208e82f7a3d0926d"
+  version "0.29.0"
+  sha256 "298f5963e20090597b090500e614cecc83c63972f23a5fdccd582d84f5e9a9d7"
 
   url "https://github.com/danieljustus/symaira-eraseme/releases/download/v#{version}/Symaira-EraseMe-#{version}-macos.dmg"
   name "Symaira EraseMe"
